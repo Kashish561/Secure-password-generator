@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy, RefreshCw } from "lucide-react";
+import { Check, ClipboardX, Copy, Cpu, EyeOff, RefreshCw, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -53,6 +53,36 @@ const DEFAULTS: PasswordOptions = {
   symbols: true,
   excludeSimilar: false,
 };
+
+const SAFETY_FACTS = [
+  {
+    icon: Cpu,
+    title: "Made on your device",
+    text: "Every password is created inside your browser. It is never sent over the internet.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Securely random",
+    text: "Characters are picked with your browser's built-in secure random source, the kind used for encryption.",
+  },
+  {
+    icon: EyeOff,
+    title: "Nothing is stored",
+    text: "There are no accounts and no history. A password is gone once you refresh or close the page.",
+  },
+  {
+    icon: ClipboardX,
+    title: "Mind your clipboard",
+    text: "A copied password stays on your clipboard until you copy something else, so paste it soon.",
+  },
+] as const;
+
+const SAFETY_TIPS = [
+  "Use a different password for every account.",
+  "Aim for 16 characters or more for important accounts.",
+  "Keep your passwords in a password manager, not in notes or email.",
+  "Turn on two-step sign-in wherever it is offered.",
+] as const;
 
 const STRENGTH_COLOR = ["bg-destructive", "bg-warning", "bg-primary", "bg-primary"] as const;
 
@@ -225,6 +255,31 @@ function Index() {
               />
             </div>
           </div>
+        </section>
+
+        <section aria-labelledby="security-heading" className="mt-10">
+          <h2 id="security-heading" className="text-2xl font-bold tracking-tight">
+            How your passwords stay safe
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {SAFETY_FACTS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="rounded-xl border bg-card p-4">
+                <Icon aria-hidden="true" className="size-5 text-primary" />
+                <h3 className="mt-3 font-semibold">{title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-10 text-2xl font-bold tracking-tight">Password safety tips</h2>
+          <ul className="mt-4 space-y-3">
+            {SAFETY_TIPS.map((tip) => (
+              <li key={tip} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+                <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+                <span className="text-muted-foreground">{tip}</span>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </main>
