@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+# Project rules
+- Password logic lives in `src/lib/password.ts` (pure, tested in `src/test/password.test.ts`) and runs only in the browser with `crypto.getRandomValues`; why: passwords must never be generated on or sent to a server.
